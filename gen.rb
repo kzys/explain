@@ -250,7 +250,7 @@ class Gen
       page.draft = meta['draft']
     end
 
-    doc = Markly.parse(md, flags: Markly::UNSAFE)
+    doc = Markly.parse(md, flags: Markly::UNSAFE, extensions: [:autolink])
     h1 = nil
     doc.walk do |node|
       case node.type
