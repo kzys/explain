@@ -81,6 +81,14 @@ class TestGen < Minitest::Test
 END
   end
 
+  def test_raw_link
+    page = @gen.parse_file('test/raw_link.md')
+    assert_equal(<<END, page.content)
+<p>See <a href="https://example.com/foo.md">https://example.com/foo.md</a> for details.</p>
+<p><code>https://example.com/</code></p>
+END
+  end
+
   def test_h1_title_extraction
     page = @gen.parse_file('test/h1_title.md')
     assert_equal('My H1 Title', page.title)
