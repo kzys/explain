@@ -55,12 +55,7 @@ body {
     line-height: 1.62;
 }
 
-/* Index rows bleed 12px past the column and the bilingual rails sit on that
-   bleed edge, so the column needs at least 12px of margin outside it to have
-   anywhere to put them. main is 50rem centred, which leaves the column at
-   16px + max(0, (viewport - 832) / 2) - so the rails only clear 16px once the
-   viewport passes 856px, and below 832px they are pinned 4px off the screen
-   edge. Widening the margin under that threshold buys the room back. */
+/* Leave room for the index rails, which extend 12px beyond the column. */
 @media (max-width: 855px) {
     body {
         margin: 0 1.75rem;
@@ -132,17 +127,13 @@ pre {
     overflow-wrap: break-word;
 }
 
-main {
-    max-width: 50rem;
-    margin: 0 auto;
+main,
+footer {
+    max-width: 44rem;
 }
 
-/* Article pages are read straight through, so they get a proper measure.
-   The index keeps the wider column - its rows need the room. The footer
-   follows along so its rule lines up with the content above it. */
-body.article main,
-body.article footer {
-    max-width: 38rem;
+main {
+    margin: 0 auto;
 }
 
 ul.pages {
@@ -155,7 +146,6 @@ ul.pages li {
 }
 
 footer {
-    max-width: 50rem;
     margin: var(--sp-6) auto;
 
     font-size: var(--t-meta);
@@ -241,6 +231,7 @@ table.pages th {
 /* The per-post size bar. Same hue as the ratio chart, at the same strength -
    one colour per language, wherever it appears. */
 .bar {
+    box-sizing: border-box;
     height: 22px;
     border-radius: 0;
     display: flex;

@@ -41,6 +41,14 @@ class TestPage < Minitest::Test
     assert_equal('en-bar', page.bar_class)
   end
 
+  def test_bar_width_percent
+    post = page('ja/test.html')
+    { 20 => 1, 4096 => 50, 8192 => 100, 9000 => 100 }.each do |size, width|
+      post.size = size
+      assert_equal(width, post.bar_width_percent)
+    end
+  end
+
   def test_directory
     {
       'ja/music/tricot.html' => 'music',

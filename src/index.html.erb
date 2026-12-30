@@ -11,7 +11,6 @@
     <%= include 'header.html.erb' %>
     <main id="index">
       <% pages = self.find('src/**/*.md').sort{|a, b| b.mtime <=> a.mtime } %>
-      <% max_size = pages.map(&:size).max %>
       <% ja_count = pages.count(&:ja?) %>
       <% en_count = pages.count(&:en?) %>
       <% ratio_series = self.language_ratio_series(en_count, ja_count) %>
@@ -61,9 +60,7 @@
 		    </ul>
 		  </div>
 		<% end %>
-		<div class="meta">
-		  <div class="bar <%= page.bar_class %>" style="width:<%= [(page.size.to_f / max_size * 100).round(1), 1].max %>%"><%= page.language_name %> · <%= page.human_size %></div>
-		</div>
+		<%= include 'size-bar.html.erb', page: page %>
 	      </a>
 	    </div>
 	  <% end %>
@@ -90,9 +87,7 @@
 		</ul>
 	      </div>
 	    <% end %>
-	    <div class="meta">
-	      <div class="bar <%= page.bar_class %>" style="width:<%= [(page.size.to_f / max_size * 100).round(1), 1].max %>%"><%= page.language_name %> · <%= page.human_size %></div>
-	    </div>
+	    <%= include 'size-bar.html.erb', page: page %>
 	  </a>
 	<% end %>
       </article>
