@@ -23,6 +23,7 @@
             </ul>
           </div>
         <% end %>
+        <%= include 'size-bar.html.erb', page: page %>
         <%= page.content %>
       </main>
       <%= include 'footer.html.erb', page: page %>

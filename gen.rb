@@ -68,6 +68,11 @@ Page = Struct.new(:title, :content, :url, :draft, :changes, :size, :headlines) d
     ja? ? 'ja-bar' : 'en-bar'
   end
 
+  # Use a fixed 8 KiB scale so a longer post never resizes other bars.
+  def bar_width_percent
+    (100.0 * size / (8 * 1024)).round(1).clamp(1, 100)
+  end
+
   def human_size
     SizeFormatter.human_size(size)
   end
